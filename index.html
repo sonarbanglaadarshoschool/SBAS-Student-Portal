@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0755d9"><meta name="description" content="Sonar Bangla Adarsho School Student Portal"><title>SBAS Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#home"><span class="brand-mark">SB</span><span><b>SONAR BANGLA ADARSHO SCHOOL</b><small>STUDENT PORTAL</small></span></a><button id="logoutBtn" class="logout hidden">লগআউট</button></header>
+  <main>
+    <section id="loginView" class="login-wrap">
+      <div class="login-art"><span class="eyebrow">SONAR BANGLA ADARSHO SCHOOL</span><div class="login-emblem">📚</div><h1>Welcome to<br>SBAS Student Portal</h1><p>শেখো, এগিয়ে চলো, স্বপ্ন পূরণ করো। তোমার পড়াশোনার সব তথ্য এখন এক জায়গায়।</p><div class="art-school">SBAS</div></div>
+      <form id="loginForm" class="login-card"><div class="school-icon">🎓</div><h2>শিক্ষার্থী লগইন</h2><p class="muted">Student ID ও Guardian Phone Number দিয়ে প্রবেশ করুন</p>
+        <label>Student ID<input name="studentId" required placeholder="যেমন: ST0001" autocomplete="username"></label>
+        <label>Guardian Phone Number<input name="guardianPhone" required inputmode="tel" placeholder="গার্ডিয়ানের মোবাইল নম্বর" autocomplete="tel"></label>
+        <button class="primary wide" type="submit">লগইন করুন <span>→</span></button><p id="loginMessage" class="message" role="alert"></p>
+      </form>
+    </section>
+    <section id="portalView" class="portal hidden">
+      <div id="homeDashboard">
+      <section class="hero-welcome" id="home">
+        <div class="hero-top"><div class="school-lockup"><span class="crest">📖</span><span><b>SBAS</b><small>Student Portal</small></span></div><div class="notification-mark" aria-label="নোটিশ">♢<i></i></div></div>
+        <div class="hero-copy"><span class="eyebrow">STUDENT DASHBOARD</span><h1 id="welcomeName">স্বাগতম!</h1><p>Keep learning and shining… ✨</p></div>
+        <div class="hero-decoration" aria-hidden="true"><span class="sun"></span><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span><div class="school-building"><div class="building-roof">SBAS</div><div class="building-windows"></div></div><span class="tree tree-left">🌳</span><span class="tree tree-right">🌳</span></div>
+      </section>
+      <section class="student-strip"><div id="avatar" class="avatar">S</div><div class="student-main"><h2 id="studentClass">Student</h2><p id="studentIdLine">ID: —</p><span class="active-status"><i></i> Active Student</span></div><button class="details-link" data-tab="profile">View Details <b>→</b></button></section>
+      <div id="profileCards" class="profile-grid hidden"></div>
+      <div class="highlight-grid">
+        <button class="highlight-card attendance-highlight" data-tab="attendance"><span class="ring"><b id="attendancePercent">—</b></span><span class="highlight-copy"><b>Attendance</b><small id="attendanceLabel">Your attendance</small></span><span class="highlight-icon">▣</span></button>
+        <button class="highlight-card result-highlight" data-tab="results"><span class="trophy">🏆</span><span class="highlight-copy"><b id="latestGrade">—</b><small>Latest Result</small></span><span class="result-arrow">→</span></button>
+      </div>
+      <section class="quick-section"><div class="section-heading"><h2><span>★</span> Quick Access</h2><button data-tab="more" class="more-link">More Services →</button></div><div class="quick-grid">
+        <button class="quick-card quick-blue" data-tab="profile"><span>♟</span><b>Profile</b></button>
+        <button class="quick-card quick-green" data-tab="attendance"><span>▣</span><b>Attendance</b></button>
+        <button class="quick-card quick-purple" data-tab="results"><span>▥</span><b>Results</b></button>
+        <button class="quick-card quick-orange" data-tab="routine"><span>▦</span><b>Routine</b></button>
+        <button class="quick-card quick-pink" data-tab="notices"><span>📢</span><b>Notices</b></button>
+        <button class="quick-card quick-blue" data-tab="fees"><span>▦</span><b>Fees & Payment</b></button>
+      </div></section>
+      <section class="latest-notice"><div class="notice-heading"><span>Latest Notice <b>NEW</b></span><button data-tab="notices">View All →</button></div><div id="latestNoticeContent" class="notice-body"><span class="notice-illustration">📣</span><div><b>স্কুলের সর্বশেষ নোটিশ</b><p>প্রকাশিত নোটিশ এখানে দেখা যাবে।</p><button data-tab="notices">Read More →</button></div></div></section>
+      </div>
+      <nav class="tabs desktop-tabs" aria-label="Student sections"><button class="tab active" data-tab="results">ফলাফল ও মার্কশিট</button><button class="tab" data-tab="attendance">উপস্থিতি</button><button class="tab" data-tab="fees">বেতন ও পেমেন্ট</button><button class="tab" data-tab="notices">নোটিশ</button><button class="tab" data-tab="routine">ক্লাস রুটিন</button><button class="tab" data-tab="profile">প্রোফাইল</button></nav>
+      <section id="tabContent" class="content-card"></section>
+      <footer>SBAS Student Portal · Sonar Bangla Adarsho School</footer>
+      <nav class="mobile-nav" aria-label="Mobile navigation"><button class="mobile-nav-item selected" data-tab="home"><span>⌂</span><b>Home</b></button><button class="mobile-nav-item" data-tab="attendance"><span>▣</span><b>Attendance</b></button><button class="mobile-nav-item" data-tab="results"><span>🎓</span><b>Results</b></button><button class="mobile-nav-item" data-tab="profile"><span>♟</span><b>Profile</b></button><button class="mobile-nav-item" data-tab="more"><span>☰</span><b>More</b></button></nav>
+    </section>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="assets/firebase-config.js"></script><script src="assets/app.js"></script>
+</body></html>
