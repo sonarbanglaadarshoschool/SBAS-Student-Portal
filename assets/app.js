@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id), setText=(id,value)=>{const el=$(id);if(el)el.textContent=value;}, esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let db,student=null,studentDocId='',records={};
 const digits=v=>String(v??'').replace(/\D/g,'');
 const phoneMatches=(a,b)=>{const x=digits(a),y=digits(b);return x===y||(x.length>=11&&y.length>=11&&x.slice(-11)===y.slice(-11));};
@@ -9,7 +9,17 @@ function showError(msg){$('loginMessage').textContent=msg;}
 async function login(e){e.preventDefault();showError('');const f=new FormData($('loginForm')),sid=String(f.get('studentId')||'').trim().toLowerCase(),phone=String(f.get('guardianPhone')||'').trim();if(!sid||!phone){showError('Student ID এবং Guardian Phone Number দিন।');return;}const btn=$('loginForm').querySelector('button');btn.disabled=true;btn.textContent='যাচাই হচ্ছে…';try{const snap=await col('students').get();let found=null; snap.forEach(d=>{const x=d.data();if(String(x.studentId||'').trim().toLowerCase()===sid&&phoneMatches(x.guardianMobileNumber||x.guardianPhone,phone))found={...x,id:d.id};});if(!found){showError('Student ID অথবা Guardian Phone Number সঠিক নয়।');return;}if(found.status==='inactive'){showError('এই শিক্ষার্থীর অ্যাকাউন্ট নিষ্ক্রিয়। স্কুল অফিসে যোগাযোগ করুন।');return;}student=found;studentDocId=found.id;await loadAll();renderProfile();renderHomeWidgets();$('loginView').classList.add('hidden');$('portalView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');selectTab('home');}catch(err){console.error(err);showError('তথ্য লোড করা যায়নি। Firebase Rules পরীক্ষা করুন। ('+err.message+')');}finally{btn.disabled=false;btn.innerHTML='লগইন করুন <span>→</span>';}}
 async function getAll(name){const s=await col(name).get();return s.docs.map(d=>({id:d.id,...d.data()}));}
 async function loadAll(){const names=['results','exams','attendance','fees','notices','routines'];const values=await Promise.all(names.map(getAll));names.forEach((n,i)=>records[n]=values[i]);}
-function renderProfile(){const name=student.nameBn||student.nameEn||'শিক্ষার্থী';$('welcomeName').textContent='Good day, '+name+'!';$('studentClass').textContent=[student.className?'Class '+student.className:'Student',student.section?'· Section '+student.section:''].filter(Boolean).join(' ');$('studentIdLine').textContent='ID: '+(student.studentId||'—')+(student.roll?' · Roll '+student.roll:'');$('avatar').innerHTML=student.photoURL?`<img src="${esc(student.photoURL)}" alt="Student photo">`:esc(name.slice(0,1));const fields=[['Student ID',student.studentId],['শ্রেণি',student.className],['রোল',student.roll],['শাখা',student.section],['শিক্ষাবর্ষ',student.academicYear],['Guardian',student.guardianName],['Guardian Phone',student.guardianMobileNumber||student.guardianPhone],['Group',student.group]];$('profileCards').innerHTML=fields.map(([k,v])=>`<div class="profile-item"><small>${esc(k)}</small><b>${esc(v||'—')}</b></div>`).join('');}
+function renderProfile(){
+ const name=student.nameBn||student.nameEn||'শিক্ষার্থী';
+ setText('welcomeName','Good day, '+name+'!');
+ setText('studentClass',[student.className?'Class '+student.className:'Student',student.section?'· Section '+student.section:''].filter(Boolean).join(' '));
+ setText('studentIdLine','ID: '+(student.studentId||'—')+(student.roll?' · Roll '+student.roll:''));
+ const avatar=$('avatar');
+ if(avatar)avatar.innerHTML=student.photoURL||student.studentPhotoUrl?`<img src="${esc(student.photoURL||student.studentPhotoUrl)}" alt="Student photo">`:esc(name.slice(0,1));
+ const fields=[['Student ID',student.studentId],['শ্রেণি',student.className],['রোল',student.roll],['শাখা',student.section],['শিক্ষাবর্ষ',student.academicYear],['Guardian',student.guardianName],['Guardian Phone',student.guardianMobileNumber||student.guardianPhone],['Group',student.group]];
+ const profileCards=$('profileCards');
+ if(profileCards)profileCards.innerHTML=fields.map(([k,v])=>`<div class="profile-item"><small>${esc(k)}</small><b>${esc(v||'—')}</b></div>`).join('');
+}
 function selectTab(tab){
  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
  document.querySelectorAll('.mobile-nav-item').forEach(b=>b.classList.toggle('selected',b.dataset.tab===tab||(tab==='home'&&b.dataset.tab==='home')||(tab==='more'&&b.dataset.tab==='more')));
