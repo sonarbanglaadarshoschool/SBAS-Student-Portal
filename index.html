@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#087b55"><title>Student Portal | Sonar Bangla Adarsho School</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">SB</span><span><b>SONAR BANGLA ADARSHO SCHOOL</b><small>STUDENT PORTAL</small></span></a><button id="logoutBtn" class="logout hidden">লগআউট</button></header>
+  <main>
+    <section id="loginView" class="login-wrap">
+      <div class="login-art"><span class="eyebrow">WELCOME TO SBAS</span><h1>শিক্ষার্থীর সকল তথ্য<br>এখন এক জায়গায়</h1><p>ফলাফল, মার্কশিট, উপস্থিতি, বেতন ও স্কুলের নোটিশ সহজেই দেখুন।</p><div class="art-orbit">SBAS</div></div>
+      <form id="loginForm" class="login-card"><div class="school-icon">🎓</div><h2>Student Login</h2><p class="muted">আপনার Student ID ও Guardian Phone Number দিন</p>
+        <label>Student ID<input name="studentId" required placeholder="যেমন: ST0001" autocomplete="username"></label>
+        <label>Guardian Phone Number<input name="guardianPhone" required inputmode="tel" placeholder="গার্ডিয়ানের মোবাইল নম্বর" autocomplete="tel"></label>
+        <button class="primary wide" type="submit">লগইন করুন <span>→</span></button><p id="loginMessage" class="message" role="alert"></p>
+      </form>
+    </section>
+    <section id="portalView" class="portal hidden">
+      <div class="welcome"><div><span class="eyebrow">STUDENT DASHBOARD</span><h1 id="welcomeName">স্বাগতম</h1><p id="welcomeMeta"></p></div><div id="avatar" class="avatar">S</div></div>
+      <div id="profileCards" class="profile-grid"></div>
+      <nav class="tabs" aria-label="Student sections"><button class="tab active" data-tab="results">ফলাফল ও মার্কশিট</button><button class="tab" data-tab="attendance">উপস্থিতি</button><button class="tab" data-tab="fees">বেতন ও পেমেন্ট</button><button class="tab" data-tab="notices">নোটিশ</button><button class="tab" data-tab="routine">ক্লাস রুটিন</button></nav>
+      <section id="tabContent" class="content-card"></section>
+      <footer>SBAS Student Portal · Sonar Bangla Adarsho School</footer>
+    </section>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="assets/firebase-config.js"></script><script src="assets/app.js"></script>
+</body></html>
